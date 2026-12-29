@@ -4,7 +4,7 @@ This document outlines the deployment process for the Orfheo Rails application.
 
 ## Prerequisites
 
--   Ruby 3.4.4
+-   Ruby 3.4.13
 -   Node.js & npm
 -   MongoDB instance
 -   Redis instance (for Sidekiq & Action Cable)
@@ -25,7 +25,7 @@ Ensure the following variables are set in the production environment (e.g., Hero
 ## Deployment Checklist
 
 1.  **Push to Heroku**:
-    The frontend build (`npm run build-production`) is now **automated** via the root `package.json`.
+    The frontend build (`npm run build-production`) is now **automated**: `rake assets:precompile` runs the root `npm run build:frontend` script once, during the Ruby build phase. The root `package.json` deliberately has no `build`/`heroku-postbuild` script, so the Heroku Node buildpack does not build the bundles a second time.
     We have configured Webpack (`systemvars: true`) to pick up your Heroku Config Vars during the build process, so you no longer need to build locally.
     ```bash
     git push heroku master
@@ -34,7 +34,7 @@ Ensure the following variables are set in the production environment (e.g., Hero
 2.  **Manual Build (Local Testing)**:
     If you need to build locally for testing:
     ```bash
-    npm run build          # Runs from root, delegates to assets/reactjs
+    npm run build:frontend   # Runs from root, delegates to assets/reactjs
     RAILS_ENV=production bundle exec rails assets:precompile
     ```
 

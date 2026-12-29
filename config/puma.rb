@@ -7,7 +7,8 @@ require 'dotenv'
 Dotenv.load
 
 # Specifies the number of `workers` to boot in clustered mode.
-workers ENV.fetch('WEB_CONCURRENCY', 2)
+worker_count = ENV.fetch('WEB_CONCURRENCY', 2).to_i
+workers worker_count
 
 # Specifies the `port` that Puma will listen on.
 port ENV.fetch('PORT', 3000)
@@ -31,11 +32,15 @@ preload_app!
 
 # Allow puma to be started from any directory
 # Ensure tmp directories exist
-before_fork do
-  # Puma worker killer disabled during migration - re-enable in production if needed
-  # require 'puma_worker_killer'
-  # PumaWorkerKiller.enable_rolling_restart # Default is every 6 hours
+# `before_fork` only runs in cluster mode; registering it while Puma runs in
+# single mode (WEB_CONCURRENCY=0) makes Puma log a warning on every boot.
+if worker_count.positive?
+  before_fork do
+    # Puma worker killer disabled during migration - re-enable in production if needed
+    # require 'puma_worker_killer'
+    # PumaWorkerKiller.enable_rolling_restart # Default is every 6 hours
 
-  # Close any database connections before forking
-  Mongo::Logger.logger.level = Logger::INFO if defined?(Mongo)
+    # Close any database connections before forking
+    Mongo::Logger.logger.level = Logger::INFO if defined?(Mongo)
+  end
 end

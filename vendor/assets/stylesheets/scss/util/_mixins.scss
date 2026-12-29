@@ -6,6 +6,11 @@
 /// @group functions
 ////
 
+// Local patch (vendored Foundation): `-zf-each-breakpoint` assigns
+// `$-zf-size` with `!global`. Declaring it here keeps Dart Sass from warning
+// that `!global` assignments will no longer declare new variables.
+$-zf-size: null;
+
 /// Creates a CSS triangle, which can be used for dropdown arrows, dropdown pips, and more. Use this mixin inside a `&::before` or `&::after` selector, to attach the triangle to an existing element.
 ///
 /// @param {Number} $triangle-size - Width of the triangle.

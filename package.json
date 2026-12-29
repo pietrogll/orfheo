@@ -5,7 +5,6 @@
     "node": "22.11.0"
   },
   "scripts": {
-    "build": "cd assets/reactjs && npm install && npm run build-production",
-    "heroku-postbuild": "npm run build"
+    "build:frontend": "cd assets/reactjs && npm install && npm run build-production"
   }
 }
