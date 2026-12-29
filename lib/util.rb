@@ -1,7 +1,21 @@
 # frozen_string_literal: true
 
 module Util
+  # Matches the `scheme://userinfo@` prefix of a connection URI, anywhere in a
+  # string. The greedy `[^\s]*` makes the redaction run up to the LAST `@` of
+  # the same token, so passwords containing an unescaped `@` cannot leak and
+  # host lists are preserved.
+  CREDENTIALS_PATTERN = %r{(?<scheme>[a-zA-Z][a-zA-Z0-9+.-]*://)[^\s]*@}
+  REDACTION_MARKER = '[REDACTED]'
+
   class << self
+    # Returns a log-safe version of a string: the `user:password@` userinfo of
+    # every connection URI it contains is replaced by a redaction marker.
+    # Values without credentials (or without a scheme) are returned unchanged.
+    def redact_uri_credentials(value)
+      value.to_s.gsub(CREDENTIALS_PATTERN) { "#{Regexp.last_match(:scheme)}#{REDACTION_MARKER}@" }
+    end
+
     def number_string_value_to_int(hash)
       hash.map do |k, v|
         if v.is_a?(String)
