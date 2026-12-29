@@ -39,6 +39,9 @@ module.exports = {
     })
   ],
   optimization: {
-    minimizer: [new TerserPlugin()],
+    // `ecma: 5` keeps Terser from emitting ES2020 syntax (e.g. the nullish
+    // coalescing operator `??`) that the Sprockets/Uglifier compressor used
+    // during `rake assets:precompile` is unable to parse.
+    minimizer: [new TerserPlugin({ terserOptions: { ecma: 5 } })],
   }
 }
