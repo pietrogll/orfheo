@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 source 'https://rubygems.org'
-ruby '3.4.9'
+ruby '3.4.13'
 # ruby-gemset=orfheo
 
 # Rails 8.1 Framework

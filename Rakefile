@@ -59,7 +59,10 @@ namespace :frontend do
     puts "NPM version: #{`npm -v`}"
     # Run the build command from the root package.json
     # We use sh to ensure output is streamed to the build log
-    sh 'npm run build'
+    # NOTE: the script is deliberately not named `build`/`heroku-postbuild`,
+    # so the Heroku Node buildpack does not run webpack a second time before
+    # `assets:precompile`.
+    sh 'npm run build:frontend'
     puts '--- Frontend build completed ---'
   end
 end

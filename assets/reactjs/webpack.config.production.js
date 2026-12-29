@@ -43,5 +43,14 @@ module.exports = {
     // coalescing operator `??`) that the Sprockets/Uglifier compressor used
     // during `rake assets:precompile` is unable to parse.
     minimizer: [new TerserPlugin({ terserOptions: { ecma: 5 } })],
+  },
+  performance: {
+    // The minified bundles are ~600 KiB (bundle) and ~280 KiB
+    // (reactForJQuery), mostly `cloudinary-core` and the React app itself.
+    // These limits replace webpack's 244 KiB default so the build log stays
+    // clean while a size regression still raises a warning. Splitting the
+    // bundles with dynamic imports is a separate follow-up.
+    maxAssetSize: 700 * 1024,
+    maxEntrypointSize: 700 * 1024
   }
 }
